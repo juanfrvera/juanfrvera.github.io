@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import GamesBackground from "./games-background";
 
 const financesProject = {
   href: "https://finances.juanvera.dev/",
@@ -183,81 +184,6 @@ export default function Home() {
       ? 'bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900'
       : 'bg-white'
       }`}>
-      
-      {/* Background Effects */}
-      <div className="fixed inset-0 pointer-events-none">
-        {/* Floating Particles */}
-        <div className={`absolute transition-opacity duration-1000 ${isGameSection ? 'opacity-30' : 'opacity-10'}`}>
-          {/* Left side particles */}
-          <div className="absolute left-4 top-1/4 w-2 h-2 bg-blue-400 rounded-full animate-pulse" style={{animationDelay: '0s', animationDuration: '3s'}}></div>
-          <div className="absolute left-12 top-1/3 w-1 h-1 bg-purple-400 rounded-full animate-bounce" style={{animationDelay: '1s', animationDuration: '4s'}}></div>
-          <div className="absolute left-6 top-1/2 w-3 h-3 bg-indigo-400 rounded-full animate-pulse" style={{animationDelay: '2s', animationDuration: '5s'}}></div>
-          <div className="absolute left-16 top-2/3 w-1.5 h-1.5 bg-cyan-400 rounded-full animate-bounce" style={{animationDelay: '0.5s', animationDuration: '3.5s'}}></div>
-          <div className="absolute left-8 top-3/4 w-2.5 h-2.5 bg-teal-400 rounded-full animate-pulse" style={{animationDelay: '1.5s', animationDuration: '4.5s'}}></div>
-          
-          {/* Right side particles */}
-          <div className="absolute right-4 top-1/6 w-2 h-2 bg-pink-400 rounded-full animate-bounce" style={{animationDelay: '0.8s', animationDuration: '3.2s'}}></div>
-          <div className="absolute right-12 top-1/4 w-1 h-1 bg-rose-400 rounded-full animate-pulse" style={{animationDelay: '2.2s', animationDuration: '4.8s'}}></div>
-          <div className="absolute right-6 top-2/5 w-3 h-3 bg-violet-400 rounded-full animate-bounce" style={{animationDelay: '1.8s', animationDuration: '3.8s'}}></div>
-          <div className="absolute right-16 top-3/5 w-1.5 h-1.5 bg-fuchsia-400 rounded-full animate-pulse" style={{animationDelay: '0.3s', animationDuration: '5.2s'}}></div>
-          <div className="absolute right-8 top-4/5 w-2.5 h-2.5 bg-amber-400 rounded-full animate-bounce" style={{animationDelay: '2.5s', animationDuration: '3.3s'}}></div>
-        </div>
-
-        {/* Gradient Orbs */}
-        <div className={`absolute transition-opacity duration-1000 ${isGameSection ? 'opacity-20' : 'opacity-5'}`}>
-          <div className="absolute left-0 top-1/4 w-32 h-32 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full blur-xl animate-pulse" style={{animationDuration: '6s'}}></div>
-          <div className="absolute right-0 top-2/3 w-40 h-40 bg-gradient-to-l from-pink-400 to-orange-400 rounded-full blur-xl animate-pulse" style={{animationDelay: '3s', animationDuration: '8s'}}></div>
-          <div className="absolute left-0 bottom-1/4 w-24 h-24 bg-gradient-to-r from-cyan-400 to-teal-400 rounded-full blur-xl animate-pulse" style={{animationDelay: '1.5s', animationDuration: '7s'}}></div>
-          <div className="absolute right-0 top-1/6 w-36 h-36 bg-gradient-to-l from-violet-400 to-indigo-400 rounded-full blur-xl animate-pulse" style={{animationDelay: '4s', animationDuration: '9s'}}></div>
-        </div>
-
-        {/* Floating Lines */}
-        <div className={`absolute transition-opacity duration-1000 ${isGameSection ? 'opacity-15' : 'opacity-8'}`}>
-          <div className="absolute left-2 top-1/3 w-px h-16 bg-gradient-to-b from-transparent via-blue-400 to-transparent animate-pulse" style={{animationDelay: '1s', animationDuration: '4s'}}></div>
-          <div className="absolute right-2 top-1/2 w-px h-20 bg-gradient-to-b from-transparent via-purple-400 to-transparent animate-pulse" style={{animationDelay: '2s', animationDuration: '5s'}}></div>
-          <div className="absolute left-4 bottom-1/3 w-px h-12 bg-gradient-to-b from-transparent via-pink-400 to-transparent animate-pulse" style={{animationDelay: '0.5s', animationDuration: '3.5s'}}></div>
-          <div className="absolute right-4 bottom-1/4 w-px h-18 bg-gradient-to-b from-transparent via-cyan-400 to-transparent animate-pulse" style={{animationDelay: '3s', animationDuration: '6s'}}></div>
-        </div>
-
-        {/* Moving Dots Trail */}
-        <div className={`absolute transition-opacity duration-1000 ${isGameSection ? 'opacity-25' : 'opacity-12'}`}>
-          <div className="absolute left-0 top-1/2 w-full h-px">
-            <div className="w-2 h-2 bg-blue-400 rounded-full absolute animate-pulse" style={{
-              left: '2%',
-              animationDelay: '0s',
-              animationDuration: '8s'
-            }}></div>
-            <div className="w-1.5 h-1.5 bg-purple-400 rounded-full absolute animate-pulse" style={{
-              left: '4%',
-              animationDelay: '0.5s',
-              animationDuration: '8s'
-            }}></div>
-            <div className="w-1 h-1 bg-pink-400 rounded-full absolute animate-pulse" style={{
-              left: '6%',
-              animationDelay: '1s',
-              animationDuration: '8s'
-            }}></div>
-          </div>
-          
-          <div className="absolute right-0 top-1/3 w-full h-px">
-            <div className="w-2 h-2 bg-cyan-400 rounded-full absolute animate-pulse" style={{
-              right: '2%',
-              animationDelay: '2s',
-              animationDuration: '7s'
-            }}></div>
-            <div className="w-1.5 h-1.5 bg-teal-400 rounded-full absolute animate-pulse" style={{
-              right: '4%',
-              animationDelay: '2.5s',
-              animationDuration: '7s'
-            }}></div>
-            <div className="w-1 h-1 bg-indigo-400 rounded-full absolute animate-pulse" style={{
-              right: '6%',
-              animationDelay: '3s',
-              animationDuration: '7s'
-            }}></div>
-          </div>
-        </div>
-      </div>
       {/* Hero Section */}
       <section className="container mx-auto px-4 py-16 md:py-24">
         <div className="max-w-7xl mx-auto">
@@ -815,7 +741,8 @@ export default function Home() {
               </div>
 
               {/* Game Projects Section */}
-              <div id="games-section" className="mb-16">
+              <div id="games-section" className="relative isolate mb-16">
+                <GamesBackground active={isGameSection} />
                 <div className="text-center mb-12">
                   <h3 className={`text-4xl font-bold mb-4 transition-colors duration-1000 ${isGameSection ? 'text-white' : 'text-gray-900'
                     }`}>
