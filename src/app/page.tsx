@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { arcadeGames } from "./arcade-games";
 import GamesBackground from "./games-background";
 
 const financesProject = {
@@ -74,7 +75,8 @@ export default function Home() {
       const projectSections = [
         ...featuredProjectDetails.map(({ id }) => id),
         'orilla-arquitectura', 'finances', 'encarga', 'mini-order', 'aws-lambda-proxy', 'unlucky-arcade',
-        'hard-roots', 'karts', 'rpg', 'tenis', 'nightmare-2d',
+        ...arcadeGames.map(({ id }) => id),
+        'tenis',
       ];
 
       // Check if we're in the "All Projects" section
@@ -767,22 +769,22 @@ export default function Home() {
                       <figure>
                         <Image
                           src="/unlucky-arcade-home.webp"
-                          alt="Unlucky Arcade homepage featuring the fantasy game Sombreros Mágicos"
-                          width={1216}
-                          height={684}
+                          alt="Unlucky Arcade homepage with English labels, featuring Sombreros Mágicos"
+                          width={1360}
+                          height={765}
                           className="h-auto w-full rounded-lg"
                         />
-                        <figcaption className="mt-2 text-sm">Arcade homepage featuring Sombreros Mágicos by Pandas</figcaption>
+                        <figcaption className="mt-2 text-sm">Arcade homepage (English translation)</figcaption>
                       </figure>
                       <figure>
                         <Image
                           src="/unlucky-arcade-tv.webp"
-                          alt="Unlucky Arcade TV game picker with Hex Relay, Neon Rally, and Orbit Dash"
-                          width={1216}
-                          height={684}
+                          alt="Unlucky Arcade TV game picker with English controls and three games"
+                          width={1360}
+                          height={765}
                           className="h-auto w-full rounded-lg"
                         />
-                        <figcaption className="mt-2 text-sm">TV game picker</figcaption>
+                        <figcaption className="mt-2 text-sm">TV game picker (English translation)</figcaption>
                       </figure>
                     </div>
                     <ul className="mb-6 list-disc space-y-2 pl-5">
@@ -806,190 +808,84 @@ export default function Home() {
                   </Link>
                 </article>
 
-                {/* Hard Roots */}
-                <div id="hard-roots" className="mb-16 rounded-lg shadow-sm overflow-hidden bg-gray-800/80 backdrop-blur-sm">
-                  <div className="p-8">
-                    <h3 className="text-3xl font-medium mb-4">Hard Roots</h3>
-                    <div className="flex flex-wrap gap-2 mb-6">
-                      <span className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Unity</span>
-                      <span className="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">C#</span>
-                      <span className="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">Indie Game</span>
-                    </div>
-
-                    <p className="mb-4 text-purple-200">
-                      An adventure game exploring deep underground roots and nature&apos;s mysteries.
-                      Navigate through challenging environments while uncovering the secrets beneath the earth.
-                    </p>
-                    <h4 className="font-medium mb-2">Key Features:</h4>
-                    <ul className="space-y-1 mb-4 text-purple-200">
-                      <li>• Exploration-based gameplay</li>
-                      <li>• Environmental storytelling</li>
-                      <li>• Unique underground setting</li>
-                      <li>• Puzzle-solving mechanics</li>
+                {arcadeGames.map((game) => (
+                  <article key={game.id} id={game.id} aria-labelledby={`${game.id}-title`} className="mb-16 rounded-lg bg-gray-800/80 p-6 shadow-sm backdrop-blur-sm sm:p-8">
+                    <h4 id={`${game.id}-title`} className="mb-2 text-3xl font-medium">{game.name}</h4>
+                    {game.credit && <p className="mb-2 text-sm text-purple-200">{game.credit}</p>}
+                    <ul aria-label={`${game.name} technologies`} className="mb-5 flex flex-wrap gap-2">
+                      {game.stack.map((technology) => (
+                        <li key={technology} className="rounded-full bg-purple-100 px-3 py-1 text-sm text-purple-900">{technology}</li>
+                      ))}
                     </ul>
-                    <div className="flex gap-4">
-                      <Link
-                        href="https://unlucky-dwarf.web.app/games/hardRoots.html"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
-                      >
-                        <span className="mr-2">View Game</span>
-                        <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                          <path d="M7 7h8.586L5.293 17.293l1.414 1.414L17 8.414V17h2V5H7v2z" />
-                        </svg>
-                      </Link>
+                    <div className="grid gap-5 md:grid-cols-2">
+                      <div className="relative aspect-video overflow-hidden rounded-lg bg-gray-900">
+                        <Image
+                          src={`/arcade-games/${game.id}.webp`}
+                          alt={game.imageAlt}
+                          fill
+                          sizes="(min-width: 1280px) 448px, (min-width: 768px) 40vw, 90vw"
+                          className="object-cover"
+                        />
+                      </div>
+                      <div className="text-purple-200">
+                        <p>{game.description}</p>
+                        <ul className="mt-3 list-disc space-y-1 pl-5">
+                          {game.features.map((feature) => <li key={feature}>{feature}</li>)}
+                        </ul>
+                        <Link
+                          href={game.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-4 inline-flex items-center gap-2 rounded-lg bg-purple-700 px-4 py-2 text-white transition-colors hover:bg-purple-800"
+                        >
+                          Play {game.name}
+                          <svg aria-hidden="true" className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M7 7h8.586L5.293 17.293l1.414 1.414L17 9.414V17h2V5H7v2z" />
+                          </svg>
+                        </Link>
+                      </div>
                     </div>
+                  </article>
+                ))}
+
+                <article id="tenis" aria-labelledby="tenis-title" className="rounded-lg bg-gray-800/80 p-6 shadow-sm backdrop-blur-sm sm:p-8">
+                  <h4 id="tenis-title" className="mb-4 text-3xl font-medium">Tenis</h4>
+                  <ul aria-label="Tenis technologies" className="mb-6 flex flex-wrap gap-2">
+                    {['Unity', 'C#', 'WebGL'].map((technology) => (
+                      <li key={technology} className="rounded-full bg-purple-100 px-3 py-1 text-sm text-purple-900">{technology}</li>
+                    ))}
+                  </ul>
+                  <p className="mb-6 text-purple-200">
+                    A 3D tennis game with fantasy characters and a glowing forest court. Pick a character, start a quick match against a bot, and time your serves and returns.
+                  </p>
+                  <div className="mb-6 grid gap-4 sm:grid-cols-2">
+                    <Image
+                      src="/arcade-games/tenis-rally.webp"
+                      alt="A glowing tennis ball travels over the net on the Forest court"
+                      width={960}
+                      height={600}
+                      className="h-auto w-full rounded-lg"
+                    />
+                    <Image
+                      src="/arcade-games/tenis-sideline.webp"
+                      alt="A wizard runs toward the right sideline to return a shot"
+                      width={960}
+                      height={600}
+                      className="h-auto w-full rounded-lg"
+                    />
                   </div>
-                </div>
-
-                {/* Karts */}
-                <div id="karts" className="mb-16 rounded-lg shadow-sm overflow-hidden bg-gray-800/80 backdrop-blur-sm">
-                  <div className="p-8">
-                    <h3 className="text-3xl font-medium mb-4">Karts</h3>
-                    <div className="flex flex-wrap gap-2 mb-6">
-                      <span className="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Unity</span>
-                      <span className="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">C#</span>
-                      <span className="px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">Racing</span>
-                    </div>
-
-                    <p className="mb-4 text-purple-200">
-                      High-speed kart racing game with dynamic tracks and competitive gameplay.
-                      Experience thrilling races with customizable karts and challenging opponents.
-                    </p>
-                    <h4 className="font-medium mb-2">Key Features:</h4>
-                    <ul className="space-y-1 mb-4 text-purple-200">
-                      <li>• Fast-paced racing mechanics</li>
-                      <li>• Multiple track layouts</li>
-                      <li>• Kart customization</li>
-                      <li>• Competitive AI opponents</li>
-                    </ul>
-                    <div className="flex gap-4">
-                      <Link
-                        href="https://unlucky-dwarf.web.app/games/karts.html"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-                      >
-                        <span className="mr-2">View Game</span>
-                        <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                          <path d="M7 7h8.586L5.293 17.293l1.414 1.414L17 8.414V17h2V5H7v2z" />
-                        </svg>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-
-                {/* RPG */}
-                <div id="rpg" className="mb-16 rounded-lg shadow-sm overflow-hidden bg-gray-800/80 backdrop-blur-sm">
-                  <div className="p-8">
-                    <h3 className="text-3xl font-medium mb-4">RPG</h3>
-                    <div className="flex flex-wrap gap-2 mb-6">
-                      <span className="px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-sm">Unity</span>
-                      <span className="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">C#</span>
-                      <span className="px-3 py-1 bg-orange-100 text-orange-800 rounded-full text-sm">Role Playing</span>
-                    </div>
-
-                    <p className="mb-4 text-purple-200">
-                      Classic role-playing game with character progression, quests, and immersive storytelling.
-                      Build your character, explore vast worlds, and engage in strategic combat.
-                    </p>
-                    <h4 className="font-medium mb-2">Key Features:</h4>
-                    <ul className="space-y-1 mb-4 text-purple-200">
-                      <li>• Character progression system</li>
-                      <li>• Quest-driven narrative</li>
-                      <li>• Strategic turn-based combat</li>
-                      <li>• Expansive world exploration</li>
-                    </ul>
-                    <div className="flex gap-4">
-                      <Link
-                        href="https://unlucky-dwarf.web.app/games/rpg.html"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
-                      >
-                        <span className="mr-2">View Game</span>
-                        <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                          <path d="M7 7h8.586L5.293 17.293l1.414 1.414L17 8.414V17h2V5H7v2z" />
-                        </svg>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Tenis */}
-                <div id="tenis" className="mb-16 rounded-lg shadow-sm overflow-hidden bg-gray-800/80 backdrop-blur-sm">
-                  <div className="p-8">
-                    <h3 className="text-3xl font-medium mb-4">Tenis</h3>
-                    <div className="flex flex-wrap gap-2 mb-6">
-                      <span className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Unity</span>
-                      <span className="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">C#</span>
-                      <span className="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">Sports</span>
-                    </div>
-
-                    <p className="mb-4 text-purple-200">
-                      Realistic tennis simulation with accurate physics and competitive gameplay.
-                      Master your serves, volleys, and court positioning in this engaging sports game.
-                    </p>
-                    <h4 className="font-medium mb-2">Key Features:</h4>
-                    <ul className="space-y-1 mb-4 text-purple-200">
-                      <li>• Realistic tennis physics</li>
-                      <li>• Multiple court surfaces</li>
-                      <li>• Tournament progression</li>
-                      <li>• Skill-based gameplay</li>
-                    </ul>
-                    <div className="flex gap-4">
-                      <Link
-                        href="https://unlucky-dwarf.web.app/games/tenis.html"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
-                      >
-                        <span className="mr-2">View Game</span>
-                        <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                          <path d="M7 7h8.586L5.293 17.293l1.414 1.414L17 8.414V17h2V5H7v2z" />
-                        </svg>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Nightmare 2.5D */}
-                <div id="nightmare-2d" className="rounded-lg shadow-sm overflow-hidden bg-gray-800/80 backdrop-blur-sm">
-                  <div className="p-8">
-                    <h3 className="text-3xl font-medium mb-4">Nightmare 2.5D</h3>
-                    <div className="flex flex-wrap gap-2 mb-6">
-                      <span className="px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">Unity</span>
-                      <span className="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">C#</span>
-                      <span className="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm">Horror</span>
-                    </div>
-
-                    <p className="mb-4 text-purple-200">
-                      Atmospheric horror game with 2.5D perspective delivering psychological thrills.
-                      Navigate through haunting environments while uncovering the mysteries of your nightmares.
-                    </p>
-                    <h4 className="font-medium mb-2">Key Features:</h4>
-                    <ul className="space-y-1 mb-4 text-purple-200">
-                      <li>• Atmospheric 2.5D graphics</li>
-                      <li>• Psychological horror elements</li>
-                      <li>• Immersive sound design</li>
-                      <li>• Mystery-driven narrative</li>
-                    </ul>
-                    <div className="flex gap-4">
-                      <Link
-                        href="https://unlucky-dwarf.web.app/games/nightmare.html"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
-                      >
-                        <span className="mr-2">View Game</span>
-                        <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                          <path d="M7 7h8.586L5.293 17.293l1.414 1.414L17 8.414V17h2V5H7v2z" />
-                        </svg>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
+                  <Link
+                    href="https://unlucky-dwarf.web.app/games/tenis.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-lg bg-purple-700 px-4 py-2 text-white transition-colors hover:bg-purple-800"
+                  >
+                    Play Tenis
+                    <svg aria-hidden="true" className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M7 7h8.586L5.293 17.293l1.414 1.414L17 9.414V17h2V5H7v2z" />
+                    </svg>
+                  </Link>
+                </article>
               </div>
 
             </div>
@@ -1014,11 +910,8 @@ export default function Home() {
                     { id: 'mini-order', name: 'Mini-order', color: 'bg-green-500', category: 'web' },
                     { id: 'aws-lambda-proxy', name: 'AWS Lambda Proxy', color: 'bg-orange-500', category: 'web' },
                     { id: 'unlucky-arcade', name: 'Unlucky Arcade', color: 'bg-violet-500', category: 'game' },
-                    { id: 'hard-roots', name: 'Hard Roots', color: 'bg-green-600', category: 'game' },
-                    { id: 'karts', name: 'Karts', color: 'bg-blue-600', category: 'game' },
-                    { id: 'rpg', name: 'RPG', color: 'bg-indigo-600', category: 'game' },
+                    ...arcadeGames.map(({ id, name, color }) => ({ id, name, color, category: 'game' })),
                     { id: 'tenis', name: 'Tenis', color: 'bg-green-600', category: 'game' },
-                    { id: 'nightmare-2d', name: 'Nightmare 2.5D', color: 'bg-red-600', category: 'game' }
                   ].map((project) => (
                     <div key={project.id}>
                       {project.id === 'unlucky-arcade' && (
