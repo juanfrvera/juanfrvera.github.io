@@ -16,13 +16,6 @@ Full Stack Engineer with dynamic years of experience calculation (currently show
 - Next.js 16, TypeScript, Firestore, and Cloud Run
 - [Open Finances](https://finances.juanvera.dev/)
 
-### Encarga
-**Complete e-commerce solution**
-- [Live Demo](https://encargarpedido.web.app/)
-- Create your shop
-- Let your clients order
-- Receive automatic messages
-
 ## 🏗️ Tech Stack
 
 - **Framework**: [Next.js 16](https://nextjs.org/) with App Router

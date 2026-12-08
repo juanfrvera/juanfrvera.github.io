@@ -345,7 +345,7 @@ export default function Home() {
               </Link>
             ))}
           </div>
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 gap-8">
 
             {/* Orilla Arquitectura Project */}
             <Link
@@ -390,30 +390,6 @@ export default function Home() {
               <div className="px-6 pb-6">
                 <p className="mb-2 text-sm font-medium text-gray-600">{financesProject.stack.join(" · ")}</p>
                 <p className="text-gray-600">{financesProject.summary}</p>
-              </div>
-            </Link>
-
-            {/* Encarga Project */}
-            <Link
-              href="https://encargarpedido.web.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer block"
-            >
-              <h3 className="text-2xl font-medium mb-4 p-6 pb-0 group-hover:text-blue-600 transition-colors">Encarga</h3>
-              <div className="mb-4 px-6">
-                <Image
-                  src="/encarga.webp"
-                  alt="Encarga app screenshot"
-                  width={600}
-                  height={400}
-                  className="w-full h-64 object-cover rounded-lg group-hover:opacity-90 transition-opacity"
-                />
-              </div>
-              <div className="px-6 pb-6 space-y-1 text-gray-600">
-                <p>Create your shop</p>
-                <p>Let your clients order</p>
-                <p>Receive automatic messages</p>
               </div>
             </Link>
 
