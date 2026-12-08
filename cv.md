@@ -26,8 +26,7 @@ DevOps: AWS, GCP, Digital Ocean, GitHub Actions, Docker, Firebase.
 Tools: Git, Jira, Figma, Confluence, Postman.
 
 Personal Projects
-Finances-Next: Nextjs https://github.com/juanfrvera/finances-next
-Finances: SvelteKit and GitHub Pages: https://juanvera.dev/finances 
+Finances — Next.js, TypeScript, Firestore, and Cloud Run. https://finances.juanvera.dev/
 Mini-order: Vue and Node: https://github.com/juanfrvera/mini-order
 AWS Lambda Proxy: https://github.com/juanfrvera/aws-lambda-proxy
 

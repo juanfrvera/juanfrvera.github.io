@@ -4,6 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
+const financesProject = {
+  href: "https://finances.juanvera.dev/",
+  image: "/finances-dashboard.webp",
+  imageAlt: "Finances dashboard with sample accounts, investments, debts, and upcoming bills",
+  stack: ["Next.js 16", "TypeScript", "Firestore", "Cloud Run"],
+  summary: "An installable personal finance dashboard for accounts, investments, and debts across currencies, with interactive charts and payment reminders.",
+};
+
 const featuredProjectDetails = [
   {
     id: "terra-tachyon",
@@ -46,7 +54,6 @@ const featuredProjectDetails = [
 export default function Home() {
   const [activeProject, setActiveProject] = useState(featuredProjectDetails[0].id);
   const [isGameSection, setIsGameSection] = useState(false);
-  const [showTechnicalDetails, setShowTechnicalDetails] = useState(false);
   const [isInProjectsSection, setIsInProjectsSection] = useState(false);
   const [sidebarTop, setSidebarTop] = useState(32); // 32px = top-8
 
@@ -65,7 +72,7 @@ export default function Home() {
     const handleScroll = () => {
       const projectSections = [
         ...featuredProjectDetails.map(({ id }) => id),
-        'orilla-arquitectura', 'finances', 'encarga', 'finances-next', 'mini-order', 'aws-lambda-proxy', 'hard-roots', 'karts', 'rpg', 'tenis', 'nightmare-2d',
+        'orilla-arquitectura', 'finances', 'encarga', 'mini-order', 'aws-lambda-proxy', 'hard-roots', 'karts', 'rpg', 'tenis', 'nightmare-2d',
       ];
 
       // Check if we're in the "All Projects" section
@@ -364,7 +371,7 @@ export default function Home() {
 
             {/* Finances Project */}
             <Link
-              href="https://juanvera.dev/finances"
+              href={financesProject.href}
               target="_blank"
               rel="noopener noreferrer"
               className="group bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer block"
@@ -372,16 +379,16 @@ export default function Home() {
               <h3 className="text-2xl font-medium mb-4 p-6 pb-0 group-hover:text-blue-600 transition-colors">Finances</h3>
               <div className="mb-4 px-6">
                 <Image
-                  src="/finances.png"
-                  alt="Finances app screenshot"
-                  width={600}
-                  height={400}
-                  className="w-full h-64 object-cover rounded-lg group-hover:opacity-90 transition-opacity"
+                  src={financesProject.image}
+                  alt={financesProject.imageAlt}
+                  width={1056}
+                  height={594}
+                  className="h-64 w-full rounded-lg bg-neutral-950 object-contain transition-opacity group-hover:opacity-90"
                 />
               </div>
               <div className="px-6 pb-6">
-                <p className="text-gray-600 mb-2">SvelteKit and GitHub Pages</p>
-                <p className="text-gray-600">Manage your accounts, set reminders for debts and services</p>
+                <p className="mb-2 text-sm font-medium text-gray-600">{financesProject.stack.join(" · ")}</p>
+                <p className="text-gray-600">{financesProject.summary}</p>
               </div>
             </Link>
 
@@ -613,56 +620,64 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Finances Detailed */}
-              <div id="finances" className="mb-16 bg-white rounded-lg shadow-sm overflow-hidden">
-                <div className="p-8">
-                  <h3 className="text-3xl font-medium mb-4">Finances</h3>
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    <span className="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">SvelteKit</span>
-                    <span className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">GitHub Pages</span>
-                    <span className="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">TypeScript</span>
-                  </div>
+              <article id="finances" className="relative mb-16 rounded-lg bg-white p-6 shadow-sm sm:p-8">
+                <span id="finances-next" className="absolute top-0" aria-hidden="true" />
+                <h3 className="mb-4 text-3xl font-medium">Finances</h3>
+                <ul className="mb-6 flex flex-wrap gap-2" aria-label="Finances technologies">
+                  {financesProject.stack.map((technology) => (
+                    <li key={technology} className="rounded-full bg-blue-100 px-3 py-1 text-sm text-blue-800">{technology}</li>
+                  ))}
+                </ul>
 
-                  <div className="grid md:grid-cols-2 gap-8">
-                    <div>
-                      <Image
-                        src="/finances.png"
-                        alt="Finances app screenshot"
-                        width={600}
-                        height={400}
-                        className="w-full h-64 object-cover rounded-lg mb-4"
-                      />
-                    </div>
-                    <div>
-                      <p className="text-gray-600 mb-4">
-                        A comprehensive personal finance management application built with SvelteKit.
-                        Features account management, debt tracking, service reminders, and financial analytics.
-                      </p>
-                      <h4 className="font-medium mb-2">Key Features:</h4>
-                      <ul className="text-gray-600 space-y-1 mb-4">
-                        <li>• Account balance tracking</li>
-                        <li>• Debt and payment reminders</li>
-                        <li>• Service subscription management</li>
-                        <li>• Financial goal setting</li>
-                        <li>• Data export and import</li>
-                      </ul>
-                      <div className="flex gap-4">
-                        <Link
-                          href="https://juanvera.dev/finances"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-                        >
-                          <span className="mr-2">Live Demo</span>
-                          <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M7 7h8.586L5.293 17.293l1.414 1.414L17 8.414V17h2V5H7v2z" />
-                          </svg>
-                        </Link>
-                      </div>
-                    </div>
+                <div className="grid gap-6 md:grid-cols-2">
+                  <figure>
+                    <Image
+                      src={financesProject.image}
+                      alt={financesProject.imageAlt}
+                      width={1056}
+                      height={594}
+                      className="h-auto w-full rounded-lg border border-gray-200"
+                    />
+                    <figcaption className="mt-2 text-sm text-gray-600">Dashboard shown with sample data.</figcaption>
+                  </figure>
+                  <div>
+                    <p className="mb-4 text-gray-600">
+                      Finances brings account balances, investment performance, debts, and service payments into a single dashboard that can be installed on desktop or mobile.
+                    </p>
+                    <ul className="mb-5 list-disc space-y-2 pl-5 text-gray-600">
+                      <li>Track balances across currencies, with historical exchange rates and interactive charts.</li>
+                      <li>Follow debt balances and partial payments, and share payment histories.</li>
+                      <li>Log billable hours, schedule recurring payments, and receive web push reminders.</li>
+                    </ul>
+                    <Link
+                      href={financesProject.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-white transition-colors hover:bg-blue-700"
+                    >
+                      Open Finances
+                    </Link>
                   </div>
                 </div>
-              </div>
+
+                <details className="mt-6 rounded-lg bg-gray-50 p-4 sm:p-6">
+                  <summary className="cursor-pointer font-medium text-gray-900">Technical details</summary>
+                  <div className="mt-4 grid gap-6 md:grid-cols-2">
+                    <ul className="list-disc space-y-2 pl-5 text-sm text-gray-600">
+                      <li>Next.js App Router loads dashboard data on the server. React 19, Tailwind CSS, and Recharts power the interface.</li>
+                      <li>Firestore stores financial records, and GitHub Actions deploys the container to Google Cloud Run.</li>
+                      <li>WebAuthn passkeys provide an alternative to password sign-in. A service worker supports installation and push notifications.</li>
+                    </ul>
+                    <Image
+                      src="/finances-sign-in.webp"
+                      alt="Live Finances sign-in screen with a passkey option"
+                      width={610}
+                      height={510}
+                      className="h-auto w-full rounded-lg border border-gray-200"
+                    />
+                  </div>
+                </details>
+              </article>
 
               {/* Encarga Detailed */}
               <div id="encarga" className="mb-16 bg-white rounded-lg shadow-sm overflow-hidden">
@@ -712,151 +727,6 @@ export default function Home() {
                       </div>
                     </div>
                   </div>
-                </div>
-              </div>
-
-              {/* Finances-Next Detailed */}
-              <div id="finances-next" className="mb-16 bg-white rounded-lg shadow-sm overflow-hidden">
-                <div className="p-8">
-                  <h3 className="text-3xl font-medium mb-4">Finances-Next</h3>
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    <span className="px-3 py-1 bg-black text-white rounded-full text-sm">Next.js 14</span>
-                    <span className="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">React 18</span>
-                    <span className="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">TypeScript</span>
-                    <span className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">MongoDB</span>
-                    <span className="px-3 py-1 bg-orange-100 text-orange-800 rounded-full text-sm">AWS Lambda</span>
-                  </div>
-
-                  <p className="text-gray-600 mb-4">
-                    A comprehensive financial management application built with Next.js, featuring debt tracking, 
-                    payment management, multi-currency support, and automatic AWS deployment with full authentication system.
-                  </p>
-
-                  <h4 className="font-medium mb-2">Key Features:</h4>
-                  <ul className="text-gray-600 space-y-1 mb-4">
-                    <li>• Multi-Currency Account Management</li>
-                    <li>• Advanced Debt Tracking with Payment Status</li>
-                    <li>• JWT Authentication with HTTP-Only Cookies</li>
-                    <li>• Interactive Charts and Data Visualization</li>
-                    <li>• Dark/Light Mode with System Preference Detection</li>
-                    <li>• Serverless Deployment on AWS Lambda</li>
-                  </ul>
-
-                  <div className="flex flex-wrap gap-4 mb-6">
-                    <Link
-                      href="https://github.com/juanfrvera/finances-next"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-900 transition-colors"
-                    >
-                      <span className="mr-2">View Code</span>
-                      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                      </svg>
-                    </Link>
-                    
-                    <button
-                      onClick={() => setShowTechnicalDetails(!showTechnicalDetails)}
-                      className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-                    >
-                      <span className="mr-2">
-                        {showTechnicalDetails ? 'Hide' : 'Show'} Technical Details
-                      </span>
-                      <svg 
-                        className={`w-4 h-4 transition-transform ${showTechnicalDetails ? 'rotate-180' : ''}`} 
-                        fill="currentColor" 
-                        viewBox="0 0 24 24"
-                      >
-                        <path d="M7 10l5 5 5-5z"/>
-                      </svg>
-                    </button>
-                  </div>
-
-                  {/* Technical Details - Expandable Section */}
-                  {showTechnicalDetails && (
-                    <div className="mt-6 p-6 bg-gray-50 rounded-lg border-l-4 border-blue-500">
-                      <h4 className="text-xl font-semibold mb-4 text-gray-900">Technical Architecture & Implementation</h4>
-                      
-                      {/* Core Technologies */}
-                      <div className="mb-6">
-                        <h5 className="font-medium mb-3 text-gray-800">🛠️ Core Technologies</h5>
-                        <div className="grid md:grid-cols-2 gap-4">
-                          <div>
-                            <h6 className="font-medium text-sm text-gray-700 mb-2">Frontend</h6>
-                            <ul className="text-sm text-gray-600 space-y-1">
-                              <li>• Next.js 14 with App Router</li>
-                              <li>• React 18 with Concurrent Features</li>
-                              <li>• TypeScript for Type Safety</li>
-                              <li>• Tailwind CSS + Shadcn/ui Components</li>
-                              <li>• Lucide React Icons</li>
-                            </ul>
-                          </div>
-                          <div>
-                            <h6 className="font-medium text-sm text-gray-700 mb-2">Backend & Database</h6>
-                            <ul className="text-sm text-gray-600 space-y-1">
-                              <li>• MongoDB with Flexible Schema</li>
-                              <li>• Next.js Server Actions</li>
-                              <li>• JWT Authentication</li>
-                              <li>• Bcrypt Password Hashing</li>
-                              <li>• HTTP-Only Cookie Security</li>
-                            </ul>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Advanced Features */}
-                      <div className="mb-6">
-                        <h5 className="font-medium mb-3 text-gray-800">✨ Advanced Features</h5>
-                        <div className="grid md:grid-cols-2 gap-4">
-                          <div>
-                            <h6 className="font-medium text-sm text-gray-700 mb-2">Financial Management</h6>
-                            <ul className="text-sm text-gray-600 space-y-1">
-                              <li>• Multi-currency account tracking</li>
-                              <li>• Automatic payment status calculation</li>
-                              <li>• Debt grouping by person/direction</li>
-                              <li>• Transaction history with notes</li>
-                              <li>• Service subscription monitoring</li>
-                            </ul>
-                          </div>
-                          <div>
-                            <h6 className="font-medium text-sm text-gray-700 mb-2">User Experience</h6>
-                            <ul className="text-sm text-gray-600 space-y-1">
-                              <li>• Dark/Light mode with system detection</li>
-                              <li>• Drag & drop custom ordering</li>
-                              <li>• Archive/unarchive system</li>
-                              <li>• Interactive charts & visualization</li>
-                              <li>• Responsive mobile-first design</li>
-                            </ul>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Architecture */}
-                      <div className="mb-6">
-                        <h5 className="font-medium mb-3 text-gray-800">🏗️ System Architecture</h5>
-                        <div className="bg-white p-4 rounded border">
-                          <div className="text-sm text-gray-600 space-y-2">
-                            <p><strong>Authentication Flow:</strong> JWT tokens → HTTP-only cookies → Server middleware validation</p>
-                            <p><strong>Data Flow:</strong> React Client → Next.js Server Actions → MongoDB → Real-time UI updates</p>
-                            <p><strong>Security:</strong> Protected routes, session management, automatic token refresh</p>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Deployment */}
-                      <div className="mb-4">
-                        <h5 className="font-medium mb-3 text-gray-800">🚀 AWS Serverless Deployment</h5>
-                        <div className="bg-white p-4 rounded border">
-                          <div className="text-sm text-gray-600 space-y-2">
-                            <p><strong>CI/CD Pipeline:</strong> GitHub Actions → AWS CloudFormation → Lambda + API Gateway</p>
-                            <p><strong>Infrastructure:</strong> AWS Lambda (serverless) + CloudFront CDN + API Gateway</p>
-                            <p><strong>Cost Efficiency:</strong> Pay-per-use model (~$5-15/month) with automatic scaling</p>
-                            <p><strong>Performance:</strong> Global CDN distribution with zero server maintenance</p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  )}
                 </div>
               </div>
 
@@ -1179,7 +1049,6 @@ export default function Home() {
                     { id: 'orilla-arquitectura', name: 'Orilla Arquitectura', color: 'bg-indigo-500', category: 'web' },
                     { id: 'finances', name: 'Finances', color: 'bg-blue-500', category: 'web' },
                     { id: 'encarga', name: 'Encarga', color: 'bg-red-500', category: 'web' },
-                    { id: 'finances-next', name: 'Finances-Next', color: 'bg-black', category: 'web' },
                     { id: 'mini-order', name: 'Mini-order', color: 'bg-green-500', category: 'web' },
                     { id: 'aws-lambda-proxy', name: 'AWS Lambda Proxy', color: 'bg-orange-500', category: 'web' },
                     { id: 'hard-roots', name: 'Hard Roots', color: 'bg-green-600', category: 'game' },

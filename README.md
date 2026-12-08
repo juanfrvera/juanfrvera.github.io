@@ -11,10 +11,10 @@ Full Stack Engineer with dynamic years of experience calculation (currently show
 ## 🛠️ Featured Projects
 
 ### Finances
-**Manage your accounts, set reminders for debts and services**
-- [Live Demo](https://juanvera.dev/finances)
-- Financial management application
-- Account tracking and debt reminders
+**An installable personal finance dashboard for accounts, investments, and debts across currencies**
+- Interactive charts, recurring and hourly service tracking, and payment reminders
+- Next.js 16, TypeScript, Firestore, and Cloud Run
+- [Open Finances](https://finances.juanvera.dev/)
 
 ### Encarga
 **Complete e-commerce solution**
@@ -79,7 +79,8 @@ The build writes static files to `out`. Open [http://127.0.0.1:4173](http://127.
 │       └── nextjs.yml          # GitHub Actions deployment
 ├── public/
 │   ├── mountains-cut.jpg       # Hero background image
-│   ├── finances.png           # Finances project screenshot
+│   ├── finances-dashboard.webp # Finances dashboard with sample data
+│   ├── finances-sign-in.webp   # Finances passkey sign-in screen
 │   └── encarga.webp           # Encarga project screenshot
 ├── src/
 │   └── app/
