@@ -72,7 +72,8 @@ export default function Home() {
     const handleScroll = () => {
       const projectSections = [
         ...featuredProjectDetails.map(({ id }) => id),
-        'orilla-arquitectura', 'finances', 'encarga', 'mini-order', 'aws-lambda-proxy', 'hard-roots', 'karts', 'rpg', 'tenis', 'nightmare-2d',
+        'orilla-arquitectura', 'finances', 'encarga', 'mini-order', 'aws-lambda-proxy', 'unlucky-arcade',
+        'hard-roots', 'karts', 'rpg', 'tenis', 'nightmare-2d',
       ];
 
       // Check if we're in the "All Projects" section
@@ -846,9 +847,66 @@ export default function Home() {
                   </h3>
                   <p className={`text-lg transition-colors duration-1000 ${isGameSection ? 'text-purple-200' : 'text-gray-600'
                     }`}>
-                    Indie games developed with Unlucky Dwarf team
+                    A browser arcade and indie games developed with the Unlucky Dwarf team
                   </p>
                 </div>
+
+                <article id="unlucky-arcade" aria-labelledby="unlucky-arcade-title" className={`mb-16 rounded-lg p-6 shadow-sm transition-colors duration-1000 sm:p-8 ${isGameSection ? 'bg-gray-800/80 backdrop-blur-sm' : 'bg-white'}`}>
+                  <h4 id="unlucky-arcade-title" className={`mb-4 text-3xl font-medium transition-colors duration-1000 ${isGameSection ? 'text-white' : 'text-gray-900'}`}>
+                    Unlucky Arcade
+                  </h4>
+                  <ul aria-label="Unlucky Arcade technologies" className="mb-6 flex flex-wrap gap-2">
+                    {['JavaScript', 'Node.js', 'Cloud Run', 'Firestore', 'Cloud Storage'].map((technology) => (
+                      <li key={technology} className="rounded-full bg-purple-100 px-3 py-1 text-sm text-purple-900">{technology}</li>
+                    ))}
+                  </ul>
+
+                  <div className={`transition-colors duration-1000 ${isGameSection ? 'text-purple-200' : 'text-gray-600'}`}>
+                    <p className="mb-6">
+                      A shared arcade where indie developers publish browser games and players discover and launch them from one library.
+                    </p>
+                    <div className="mb-6 grid gap-4 sm:grid-cols-2">
+                      <figure>
+                        <Image
+                          src="/unlucky-arcade-home.webp"
+                          alt="Unlucky Arcade homepage featuring the fantasy game Sombreros Mágicos"
+                          width={1216}
+                          height={684}
+                          className="h-auto w-full rounded-lg"
+                        />
+                        <figcaption className="mt-2 text-sm">Arcade homepage featuring Sombreros Mágicos by Pandas</figcaption>
+                      </figure>
+                      <figure>
+                        <Image
+                          src="/unlucky-arcade-tv.webp"
+                          alt="Unlucky Arcade TV game picker with Hex Relay, Neon Rally, and Orbit Dash"
+                          width={1216}
+                          height={684}
+                          className="h-auto w-full rounded-lg"
+                        />
+                        <figcaption className="mt-2 text-sm">TV game picker</figcaption>
+                      </figure>
+                    </div>
+                    <ul className="mb-6 list-disc space-y-2 pl-5">
+                      <li>Pair phones as controllers with a QR code over local Wi-Fi using the desktop companion.</li>
+                      <li>Play compatible games on a TV with Google Cast.</li>
+                      <li>Publish releases from the command line and manage listings in the developer portal.</li>
+                      <li>Integrate controller input and account-based cloud saves with the Arcade SDKs.</li>
+                    </ul>
+                  </div>
+
+                  <Link
+                    href="https://unluckydwarf.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-lg bg-purple-700 px-4 py-2 text-white transition-colors hover:bg-purple-800"
+                  >
+                    Visit Unlucky Arcade
+                    <svg aria-hidden="true" className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M7 7h8.586L5.293 17.293l1.414 1.414L17 9.414V17h2V5H7v2z" />
+                    </svg>
+                  </Link>
+                </article>
 
                 {/* Hard Roots */}
                 <div id="hard-roots" className={`mb-16 rounded-lg shadow-sm overflow-hidden transition-colors duration-1000 ${isGameSection ? 'bg-gray-800/80 backdrop-blur-sm' : 'bg-white'
@@ -1082,6 +1140,7 @@ export default function Home() {
                     { id: 'encarga', name: 'Encarga', color: 'bg-red-500', category: 'web' },
                     { id: 'mini-order', name: 'Mini-order', color: 'bg-green-500', category: 'web' },
                     { id: 'aws-lambda-proxy', name: 'AWS Lambda Proxy', color: 'bg-orange-500', category: 'web' },
+                    { id: 'unlucky-arcade', name: 'Unlucky Arcade', color: 'bg-violet-500', category: 'game' },
                     { id: 'hard-roots', name: 'Hard Roots', color: 'bg-green-600', category: 'game' },
                     { id: 'karts', name: 'Karts', color: 'bg-blue-600', category: 'game' },
                     { id: 'rpg', name: 'RPG', color: 'bg-indigo-600', category: 'game' },
@@ -1089,7 +1148,7 @@ export default function Home() {
                     { id: 'nightmare-2d', name: 'Nightmare 2.5D', color: 'bg-red-600', category: 'game' }
                   ].map((project) => (
                     <div key={project.id}>
-                      {project.id === 'hard-roots' && (
+                      {project.id === 'unlucky-arcade' && (
                         <div className={`text-xs font-medium mb-2 mt-4 transition-colors duration-1000 ${isGameSection ? 'text-purple-300' : 'text-gray-500'
                           }`}>
                           GAMES
