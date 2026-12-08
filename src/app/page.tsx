@@ -4,8 +4,47 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
+const featuredProjectDetails = [
+  {
+    id: "terra-tachyon",
+    name: "Terra Tachyon",
+    href: "https://terratachyon.com/",
+    color: "bg-cyan-600",
+    image: "/terratachyon.webp",
+    imageAlt: "Terra Tachyon homepage with the Oracle and Quiz cards and a glowing nucleus",
+    stack: ["Next.js", "TypeScript", "Firestore", "Cloud Run"],
+    summary: "A multilingual, server-rendered site with a daily oracle card draw, a personalized quiz, and a self-service content editor.",
+    description: "Terra Tachyon pairs a multilingual brand site with interactive experiences. The team publishes changes to pages, translations, and media from its own editor, without a redeploy.",
+    features: [
+      "Server-side rendering with English, Spanish, and French content",
+      "Daily oracle card draws and quiz results tailored to each visitor’s answers",
+      "An editorial dashboard for pages, media, translations, oracle cards, and quizzes",
+    ],
+  },
+  {
+    id: "vink",
+    name: "VINK",
+    href: "https://vink.ar/",
+    color: "bg-emerald-600",
+    image: "/vink.webp",
+    imageAlt: "VINK homepage introducing shareable storefronts and order management",
+    detailImage: {
+      src: "/vink-whatsapp.webp",
+      alt: "VINK demo showing order confirmation and the prefilled WhatsApp message side by side",
+    },
+    stack: ["Next.js", "TypeScript", "Firestore", "Cloud Run", "Mercado Pago"],
+    summary: "Server-rendered storefronts for independent shops, with a self-service shop editor, WhatsApp-ready orders, and monthly merchant subscriptions through Mercado Pago.",
+    description: "VINK gives retailers a storefront they can share with a link and a dashboard where they can manage their catalog, inventory, and incoming orders.",
+    features: [
+      "Storefront editor for branding, layouts, and pages, plus public and private catalogs with product variants and stock",
+      "WhatsApp checkout handoff with a prefilled message containing order items, quantities, and the total",
+      "Recurring monthly subscriptions for merchants through Mercado Pago",
+    ],
+  },
+];
+
 export default function Home() {
-  const [activeProject, setActiveProject] = useState("orilla-arquitectura");
+  const [activeProject, setActiveProject] = useState(featuredProjectDetails[0].id);
   const [isGameSection, setIsGameSection] = useState(false);
   const [showTechnicalDetails, setShowTechnicalDetails] = useState(false);
   const [isInProjectsSection, setIsInProjectsSection] = useState(false);
@@ -24,7 +63,10 @@ export default function Home() {
   // Handle scroll to update active project and game section state
   useEffect(() => {
     const handleScroll = () => {
-      const projectSections = ['orilla-arquitectura', 'finances', 'encarga', 'finances-next', 'mini-order', 'aws-lambda-proxy', 'hard-roots', 'karts', 'rpg', 'tenis', 'nightmare-2d'];
+      const projectSections = [
+        ...featuredProjectDetails.map(({ id }) => id),
+        'orilla-arquitectura', 'finances', 'encarga', 'finances-next', 'mini-order', 'aws-lambda-proxy', 'hard-roots', 'karts', 'rpg', 'tenis', 'nightmare-2d',
+      ];
 
       // Check if we're in the "All Projects" section
       const allProjectsSection = document.getElementById('all-projects-section');
@@ -268,10 +310,33 @@ export default function Home() {
       </section>
 
       {/* Top Projects Summary */}
-      <section className="py-16 bg-gray-50">
+      <section id="featured-projects" className="py-16 bg-gray-50">
         <div className="container mx-auto px-4">
           <div className="max-w-7xl mx-auto">
           <h2 className="text-3xl font-medium mb-12 text-center">Featured Projects</h2>
+          <div className="mb-8 grid gap-8 md:grid-cols-2">
+            {featuredProjectDetails.map((project) => (
+              <Link
+                key={project.id}
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block rounded-lg bg-white p-6 shadow-sm transition-shadow hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
+              >
+                <h3 className="mb-4 text-2xl font-medium transition-colors group-hover:text-blue-600">{project.name}</h3>
+                <Image
+                  src={project.image}
+                  alt={project.imageAlt}
+                  width={1280}
+                  height={720}
+                  loading="eager"
+                  className="mb-4 aspect-video w-full rounded-lg object-cover"
+                />
+                <p className="mb-2 text-sm font-medium text-gray-600">{project.stack.join(" · ")}</p>
+                <p className="text-gray-600">{project.summary}</p>
+              </Link>
+            ))}
+          </div>
           <div className="grid md:grid-cols-3 gap-8">
 
             {/* Orilla Arquitectura Project */}
@@ -458,7 +523,41 @@ export default function Home() {
 
           <div className="flex gap-8">
             {/* Main Content */}
-            <div className="flex-1">
+            <div className="min-w-0 flex-1 lg:pr-72">
+
+              {featuredProjectDetails.map((project) => (
+                <article key={project.id} id={project.id} className="mb-16 rounded-lg bg-white p-6 shadow-sm sm:p-8">
+                  <h3 className="mb-4 text-3xl font-medium">{project.name}</h3>
+                  <ul className="mb-6 flex flex-wrap gap-2" aria-label={`${project.name} technologies`}>
+                    {project.stack.map((technology) => (
+                      <li key={technology} className="rounded-full bg-blue-100 px-3 py-1 text-sm text-blue-800">{technology}</li>
+                    ))}
+                  </ul>
+                  <div className="grid gap-6 md:grid-cols-2">
+                    <Image
+                      src={project.detailImage?.src ?? project.image}
+                      alt={project.detailImage?.alt ?? project.imageAlt}
+                      width={1280}
+                      height={720}
+                      className="aspect-video w-full rounded-lg object-cover"
+                    />
+                    <div>
+                      <p className="mb-4 text-gray-600">{project.description}</p>
+                      <ul className="mb-5 list-disc space-y-2 pl-5 text-gray-600">
+                        {project.features.map((feature) => <li key={feature}>{feature}</li>)}
+                      </ul>
+                      <Link
+                        href={project.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-white transition-colors hover:bg-blue-700"
+                      >
+                        Visit {project.name}
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              ))}
 
               {/* Orilla Arquitectura Detailed */}
               <div id="orilla-arquitectura" className="mb-16 bg-white rounded-lg shadow-sm overflow-hidden">
@@ -1065,10 +1164,10 @@ export default function Home() {
 
             {/* Navigation Sidebar */}
             <div 
-              className={`hidden lg:block w-64 fixed right-8 transition-all duration-300 ${
+              className={`hidden lg:block w-64 fixed right-[max(2rem,calc((100vw-80rem)/2+1rem))] overflow-y-auto rounded-lg transition-all duration-300 ${
                 isInProjectsSection ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8 pointer-events-none'
               }`}
-              style={{ top: `${sidebarTop}px` }}
+              style={{ top: `${sidebarTop}px`, maxHeight: `calc(100dvh - ${sidebarTop + 32}px)` }}
             >
               <div className={`rounded-lg shadow-sm p-6 transition-colors duration-1000 ${isGameSection ? 'bg-gray-800/80 backdrop-blur-sm' : 'bg-white'
                 }`}>
@@ -1076,6 +1175,7 @@ export default function Home() {
                   }`}>Projects</h4>
                 <nav className="space-y-3">
                   {[
+                    ...featuredProjectDetails,
                     { id: 'orilla-arquitectura', name: 'Orilla Arquitectura', color: 'bg-indigo-500', category: 'web' },
                     { id: 'finances', name: 'Finances', color: 'bg-blue-500', category: 'web' },
                     { id: 'encarga', name: 'Encarga', color: 'bg-red-500', category: 'web' },
