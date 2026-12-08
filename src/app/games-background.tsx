@@ -16,7 +16,7 @@ const panels = [
   { name: "pixel-landscape", x: 775, y: 679, height: 336, topColor: "#1c2243", bottomColor: "#1f2348" },
 ];
 
-export default function GamesBackground({ active }: { active: boolean }) {
+export default function GamesBackground() {
   const backgroundRef = useRef<HTMLDivElement>(null);
   const [layout, setLayout] = useState({ left: 0, width: 0, height: 0 });
 
@@ -49,11 +49,12 @@ export default function GamesBackground({ active }: { active: boolean }) {
     <div
       ref={backgroundRef}
       aria-hidden="true"
-      className={`pointer-events-none absolute inset-y-0 -z-10 overflow-hidden transition-opacity duration-700 motion-reduce:transition-none ${active ? "opacity-85" : "opacity-0"}`}
+      className="pointer-events-none absolute inset-y-0 -z-10 overflow-hidden"
       style={{
         left: -layout.left,
-        width: layout.width,
-        maskImage: "linear-gradient(to bottom, transparent, black 6rem, black calc(100% - 6rem), transparent)",
+        width: layout.width || "100%",
+        backgroundColor: panels[0].topColor,
+        maskImage: "linear-gradient(to bottom, transparent, black 1.5rem, black calc(100% - 1.5rem), transparent)",
       }}
     >
       {Array.from({ length: panelCount }, (_, index) => {
@@ -75,7 +76,7 @@ export default function GamesBackground({ active }: { active: boolean }) {
           >
             <div
               data-background-panel={panel.name}
-              className="bg-[url(/games-backgrounds.webp)] bg-no-repeat"
+              className="bg-[url(/games-backgrounds.webp)] bg-no-repeat opacity-85"
               style={{
                 height: panelHeight,
                 backgroundSize: `${artworkWidth * scale}px ${artworkHeight * scale}px`,

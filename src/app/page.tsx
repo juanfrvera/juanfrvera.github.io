@@ -180,10 +180,7 @@ export default function Home() {
   };
 
   return (
-    <div className={`min-h-screen text-gray-900 transition-all duration-1000 ease-in-out relative overflow-hidden ${isGameSection
-      ? 'bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900'
-      : 'bg-white'
-      }`}>
+    <div className="relative min-h-screen overflow-hidden bg-white text-gray-900">
       {/* Hero Section */}
       <section className="container mx-auto px-4 py-16 md:py-24">
         <div className="max-w-7xl mx-auto">
@@ -703,7 +700,7 @@ export default function Home() {
               </div>
 
               {/* AWS Lambda Proxy Detailed */}
-              <div id="aws-lambda-proxy" className="mb-16 bg-white rounded-lg shadow-sm overflow-hidden">
+              <div id="aws-lambda-proxy" className="mb-8 bg-white rounded-lg shadow-sm overflow-hidden">
                 <div className="p-8">
                   <h3 className="text-3xl font-medium mb-4">AWS Lambda Proxy</h3>
                   <div className="flex flex-wrap gap-2 mb-6">
@@ -741,21 +738,19 @@ export default function Home() {
               </div>
 
               {/* Game Projects Section */}
-              <div id="games-section" className="relative isolate mb-16">
-                <GamesBackground active={isGameSection} />
+              <div id="games-section" className="relative isolate mb-8 py-8 text-white">
+                <GamesBackground />
                 <div className="text-center mb-12">
-                  <h3 className={`text-4xl font-bold mb-4 transition-colors duration-1000 ${isGameSection ? 'text-white' : 'text-gray-900'
-                    }`}>
+                  <h3 className="text-4xl font-bold mb-4">
                     Game Development
                   </h3>
-                  <p className={`text-lg transition-colors duration-1000 ${isGameSection ? 'text-purple-200' : 'text-gray-600'
-                    }`}>
+                  <p className="text-lg text-purple-200">
                     A browser arcade and indie games developed with the Unlucky Dwarf team
                   </p>
                 </div>
 
-                <article id="unlucky-arcade" aria-labelledby="unlucky-arcade-title" className={`mb-16 rounded-lg p-6 shadow-sm transition-colors duration-1000 sm:p-8 ${isGameSection ? 'bg-gray-800/80 backdrop-blur-sm' : 'bg-white'}`}>
-                  <h4 id="unlucky-arcade-title" className={`mb-4 text-3xl font-medium transition-colors duration-1000 ${isGameSection ? 'text-white' : 'text-gray-900'}`}>
+                <article id="unlucky-arcade" aria-labelledby="unlucky-arcade-title" className="mb-16 rounded-lg p-6 shadow-sm sm:p-8 bg-gray-800/80 backdrop-blur-sm">
+                  <h4 id="unlucky-arcade-title" className="mb-4 text-3xl font-medium">
                     Unlucky Arcade
                   </h4>
                   <ul aria-label="Unlucky Arcade technologies" className="mb-6 flex flex-wrap gap-2">
@@ -764,7 +759,7 @@ export default function Home() {
                     ))}
                   </ul>
 
-                  <div className={`transition-colors duration-1000 ${isGameSection ? 'text-purple-200' : 'text-gray-600'}`}>
+                  <div className="text-purple-200">
                     <p className="mb-6">
                       A shared arcade where indie developers publish browser games and players discover and launch them from one library.
                     </p>
@@ -812,26 +807,21 @@ export default function Home() {
                 </article>
 
                 {/* Hard Roots */}
-                <div id="hard-roots" className={`mb-16 rounded-lg shadow-sm overflow-hidden transition-colors duration-1000 ${isGameSection ? 'bg-gray-800/80 backdrop-blur-sm' : 'bg-white'
-                  }`}>
+                <div id="hard-roots" className="mb-16 rounded-lg shadow-sm overflow-hidden bg-gray-800/80 backdrop-blur-sm">
                   <div className="p-8">
-                    <h3 className={`text-3xl font-medium mb-4 transition-colors duration-1000 ${isGameSection ? 'text-white' : 'text-gray-900'
-                      }`}>Hard Roots</h3>
+                    <h3 className="text-3xl font-medium mb-4">Hard Roots</h3>
                     <div className="flex flex-wrap gap-2 mb-6">
                       <span className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Unity</span>
                       <span className="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">C#</span>
                       <span className="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">Indie Game</span>
                     </div>
 
-                    <p className={`mb-4 transition-colors duration-1000 ${isGameSection ? 'text-purple-200' : 'text-gray-600'
-                      }`}>
+                    <p className="mb-4 text-purple-200">
                       An adventure game exploring deep underground roots and nature&apos;s mysteries.
                       Navigate through challenging environments while uncovering the secrets beneath the earth.
                     </p>
-                    <h4 className={`font-medium mb-2 transition-colors duration-1000 ${isGameSection ? 'text-white' : 'text-gray-900'
-                      }`}>Key Features:</h4>
-                    <ul className={`space-y-1 mb-4 transition-colors duration-1000 ${isGameSection ? 'text-purple-200' : 'text-gray-600'
-                      }`}>
+                    <h4 className="font-medium mb-2">Key Features:</h4>
+                    <ul className="space-y-1 mb-4 text-purple-200">
                       <li>• Exploration-based gameplay</li>
                       <li>• Environmental storytelling</li>
                       <li>• Unique underground setting</li>
@@ -854,26 +844,21 @@ export default function Home() {
                 </div>
 
                 {/* Karts */}
-                <div id="karts" className={`mb-16 rounded-lg shadow-sm overflow-hidden transition-colors duration-1000 ${isGameSection ? 'bg-gray-800/80 backdrop-blur-sm' : 'bg-white'
-                  }`}>
+                <div id="karts" className="mb-16 rounded-lg shadow-sm overflow-hidden bg-gray-800/80 backdrop-blur-sm">
                   <div className="p-8">
-                    <h3 className={`text-3xl font-medium mb-4 transition-colors duration-1000 ${isGameSection ? 'text-white' : 'text-gray-900'
-                      }`}>Karts</h3>
+                    <h3 className="text-3xl font-medium mb-4">Karts</h3>
                     <div className="flex flex-wrap gap-2 mb-6">
                       <span className="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Unity</span>
                       <span className="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">C#</span>
                       <span className="px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">Racing</span>
                     </div>
 
-                    <p className={`mb-4 transition-colors duration-1000 ${isGameSection ? 'text-purple-200' : 'text-gray-600'
-                      }`}>
+                    <p className="mb-4 text-purple-200">
                       High-speed kart racing game with dynamic tracks and competitive gameplay.
                       Experience thrilling races with customizable karts and challenging opponents.
                     </p>
-                    <h4 className={`font-medium mb-2 transition-colors duration-1000 ${isGameSection ? 'text-white' : 'text-gray-900'
-                      }`}>Key Features:</h4>
-                    <ul className={`space-y-1 mb-4 transition-colors duration-1000 ${isGameSection ? 'text-purple-200' : 'text-gray-600'
-                      }`}>
+                    <h4 className="font-medium mb-2">Key Features:</h4>
+                    <ul className="space-y-1 mb-4 text-purple-200">
                       <li>• Fast-paced racing mechanics</li>
                       <li>• Multiple track layouts</li>
                       <li>• Kart customization</li>
@@ -896,26 +881,21 @@ export default function Home() {
                 </div>
 
                 {/* RPG */}
-                <div id="rpg" className={`mb-16 rounded-lg shadow-sm overflow-hidden transition-colors duration-1000 ${isGameSection ? 'bg-gray-800/80 backdrop-blur-sm' : 'bg-white'
-                  }`}>
+                <div id="rpg" className="mb-16 rounded-lg shadow-sm overflow-hidden bg-gray-800/80 backdrop-blur-sm">
                   <div className="p-8">
-                    <h3 className={`text-3xl font-medium mb-4 transition-colors duration-1000 ${isGameSection ? 'text-white' : 'text-gray-900'
-                      }`}>RPG</h3>
+                    <h3 className="text-3xl font-medium mb-4">RPG</h3>
                     <div className="flex flex-wrap gap-2 mb-6">
                       <span className="px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-sm">Unity</span>
                       <span className="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">C#</span>
                       <span className="px-3 py-1 bg-orange-100 text-orange-800 rounded-full text-sm">Role Playing</span>
                     </div>
 
-                    <p className={`mb-4 transition-colors duration-1000 ${isGameSection ? 'text-purple-200' : 'text-gray-600'
-                      }`}>
+                    <p className="mb-4 text-purple-200">
                       Classic role-playing game with character progression, quests, and immersive storytelling.
                       Build your character, explore vast worlds, and engage in strategic combat.
                     </p>
-                    <h4 className={`font-medium mb-2 transition-colors duration-1000 ${isGameSection ? 'text-white' : 'text-gray-900'
-                      }`}>Key Features:</h4>
-                    <ul className={`space-y-1 mb-4 transition-colors duration-1000 ${isGameSection ? 'text-purple-200' : 'text-gray-600'
-                      }`}>
+                    <h4 className="font-medium mb-2">Key Features:</h4>
+                    <ul className="space-y-1 mb-4 text-purple-200">
                       <li>• Character progression system</li>
                       <li>• Quest-driven narrative</li>
                       <li>• Strategic turn-based combat</li>
@@ -938,26 +918,21 @@ export default function Home() {
                 </div>
 
                 {/* Tenis */}
-                <div id="tenis" className={`mb-16 rounded-lg shadow-sm overflow-hidden transition-colors duration-1000 ${isGameSection ? 'bg-gray-800/80 backdrop-blur-sm' : 'bg-white'
-                  }`}>
+                <div id="tenis" className="mb-16 rounded-lg shadow-sm overflow-hidden bg-gray-800/80 backdrop-blur-sm">
                   <div className="p-8">
-                    <h3 className={`text-3xl font-medium mb-4 transition-colors duration-1000 ${isGameSection ? 'text-white' : 'text-gray-900'
-                      }`}>Tenis</h3>
+                    <h3 className="text-3xl font-medium mb-4">Tenis</h3>
                     <div className="flex flex-wrap gap-2 mb-6">
                       <span className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Unity</span>
                       <span className="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">C#</span>
                       <span className="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">Sports</span>
                     </div>
 
-                    <p className={`mb-4 transition-colors duration-1000 ${isGameSection ? 'text-purple-200' : 'text-gray-600'
-                      }`}>
+                    <p className="mb-4 text-purple-200">
                       Realistic tennis simulation with accurate physics and competitive gameplay.
                       Master your serves, volleys, and court positioning in this engaging sports game.
                     </p>
-                    <h4 className={`font-medium mb-2 transition-colors duration-1000 ${isGameSection ? 'text-white' : 'text-gray-900'
-                      }`}>Key Features:</h4>
-                    <ul className={`space-y-1 mb-4 transition-colors duration-1000 ${isGameSection ? 'text-purple-200' : 'text-gray-600'
-                      }`}>
+                    <h4 className="font-medium mb-2">Key Features:</h4>
+                    <ul className="space-y-1 mb-4 text-purple-200">
                       <li>• Realistic tennis physics</li>
                       <li>• Multiple court surfaces</li>
                       <li>• Tournament progression</li>
@@ -980,26 +955,21 @@ export default function Home() {
                 </div>
 
                 {/* Nightmare 2.5D */}
-                <div id="nightmare-2d" className={`mb-16 rounded-lg shadow-sm overflow-hidden transition-colors duration-1000 ${isGameSection ? 'bg-gray-800/80 backdrop-blur-sm' : 'bg-white'
-                  }`}>
+                <div id="nightmare-2d" className="rounded-lg shadow-sm overflow-hidden bg-gray-800/80 backdrop-blur-sm">
                   <div className="p-8">
-                    <h3 className={`text-3xl font-medium mb-4 transition-colors duration-1000 ${isGameSection ? 'text-white' : 'text-gray-900'
-                      }`}>Nightmare 2.5D</h3>
+                    <h3 className="text-3xl font-medium mb-4">Nightmare 2.5D</h3>
                     <div className="flex flex-wrap gap-2 mb-6">
                       <span className="px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">Unity</span>
                       <span className="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">C#</span>
                       <span className="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm">Horror</span>
                     </div>
 
-                    <p className={`mb-4 transition-colors duration-1000 ${isGameSection ? 'text-purple-200' : 'text-gray-600'
-                      }`}>
+                    <p className="mb-4 text-purple-200">
                       Atmospheric horror game with 2.5D perspective delivering psychological thrills.
                       Navigate through haunting environments while uncovering the mysteries of your nightmares.
                     </p>
-                    <h4 className={`font-medium mb-2 transition-colors duration-1000 ${isGameSection ? 'text-white' : 'text-gray-900'
-                      }`}>Key Features:</h4>
-                    <ul className={`space-y-1 mb-4 transition-colors duration-1000 ${isGameSection ? 'text-purple-200' : 'text-gray-600'
-                      }`}>
+                    <h4 className="font-medium mb-2">Key Features:</h4>
+                    <ul className="space-y-1 mb-4 text-purple-200">
                       <li>• Atmospheric 2.5D graphics</li>
                       <li>• Psychological horror elements</li>
                       <li>• Immersive sound design</li>
