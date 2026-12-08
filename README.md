@@ -57,6 +57,8 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) to view the portfolio.
 
+Next.js supports ESLint 10, and three plugins in `eslint-config-next` still declare older ESLint peer ranges. `package.json` overrides ESLint for those plugin versions. Recheck the overrides when upgrading the preset. [Next.js ESLint compatibility](https://nextjs.org/docs/app/api-reference/config/eslint#setup-eslint)
+
 ### Building for Production
 
 ```bash
