@@ -422,39 +422,52 @@ export default function Home() {
       </section>
 
       {/* Skills Section */}
-      <section className="container mx-auto px-4 py-16">
+      <section id="technical-skills" className="container mx-auto px-4 py-16">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-3xl font-medium mb-12 text-center">Technical Skills</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
 
             <div className="bg-gray-50 p-6 rounded-lg">
               <h3 className="text-xl font-medium mb-4 text-gray-900">Frontend</h3>
-              <p className="text-gray-600">Angular, Vue, React, Next.js, Ionic, JavaScript, TypeScript, Tailwind, Sass</p>
+              <p className="text-gray-600">
+                Angular, Vue, React, Next.js, Ionic, JavaScript, TypeScript, Tailwind CSS, Sass, Quasar,
+                single-spa (micro frontends), Material UI, Radix UI, TanStack Query, Recharts, Zustand, Lexical, service workers
+              </p>
             </div>
 
             <div className="bg-gray-50 p-6 rounded-lg">
-              <h3 className="text-xl font-medium mb-4 text-gray-900">Backend</h3>
-              <p className="text-gray-600">Node.js, .NET, TypeScript, C#, NestJS, TypeORM, Next.js, Mongoose</p>
+              <h3 className="text-xl font-medium mb-4 text-gray-900">Backend &amp; Integrations</h3>
+              <p className="text-gray-600">
+                Node.js, .NET, TypeScript, C#, NestJS, TypeORM, Next.js, Mongoose, Serverless Framework, Zod,
+                Auth.js (NextAuth.js), WebAuthn passkeys, Mercado Pago, WhatsApp integration, Brevo, Web Push
+              </p>
             </div>
 
             <div className="bg-gray-50 p-6 rounded-lg">
-              <h3 className="text-xl font-medium mb-4 text-gray-900">Database</h3>
-              <p className="text-gray-600">MongoDB, SQL Server, PostgreSQL, MySQL, Oracle, Neon</p>
+              <h3 className="text-xl font-medium mb-4 text-gray-900">Databases &amp; Search</h3>
+              <p className="text-gray-600">
+                MongoDB, SQL Server, PostgreSQL, MySQL, Oracle, Neon, Cloud Firestore, DynamoDB, Elasticsearch
+              </p>
             </div>
 
             <div className="bg-gray-50 p-6 rounded-lg">
               <h3 className="text-xl font-medium mb-4 text-gray-900">DevOps</h3>
-              <p className="text-gray-600">AWS, GCP, Digital Ocean, GitHub Actions, Docker, Firebase</p>
+              <p className="text-gray-600">
+                AWS, AWS Lambda, AWS CDK, Amazon Cognito, Amazon CloudFront, AWS WAF, Google Cloud, Cloud Run,
+                Google Cloud Storage, DigitalOcean, GitHub Actions, Docker, Firebase, Nx
+              </p>
             </div>
 
             <div className="bg-gray-50 p-6 rounded-lg">
               <h3 className="text-xl font-medium mb-4 text-gray-900">Testing</h3>
-              <p className="text-gray-600">End-to-end testing, Unit testing, Integration testing with Mocha, Chai, Sinon</p>
+              <p className="text-gray-600">
+                End-to-end, unit, and integration testing with Cypress, Jest, Vitest, React Testing Library, Mocha, Chai, and Sinon
+              </p>
             </div>
 
             <div className="bg-gray-50 p-6 rounded-lg">
               <h3 className="text-xl font-medium mb-4 text-gray-900">Tools</h3>
-              <p className="text-gray-600">Git, Jira, Figma, Confluence, Postman</p>
+              <p className="text-gray-600">Git, Jira, Linear, Figma, Confluence, Postman, Storybook</p>
             </div>
           </div>
         </div>
