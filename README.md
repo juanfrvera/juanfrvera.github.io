@@ -25,7 +25,7 @@ Full Stack Engineer with dynamic years of experience calculation (currently show
 
 ## 🏗️ Tech Stack
 
-- **Framework**: [Next.js 15](https://nextjs.org/) with App Router
+- **Framework**: [Next.js 16](https://nextjs.org/) with App Router
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/)
 - **Deployment**: GitHub Pages with GitHub Actions
@@ -35,8 +35,8 @@ Full Stack Engineer with dynamic years of experience calculation (currently show
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js 18+ 
-- npm, yarn, pnpm, or bun
+
+- The Node.js version in `.nvmrc`, with npm
 
 ### Installation & Development
 
@@ -45,8 +45,11 @@ Full Stack Engineer with dynamic years of experience calculation (currently show
 git clone https://github.com/juanfrvera/juanfrvera.github.io.git
 cd juanfrvera.github.io
 
+# Install and switch to the pinned Node.js version with nvm
+nvm install
+
 # Install dependencies
-npm install
+npm ci
 
 # Start development server
 npm run dev
@@ -60,11 +63,11 @@ Open [http://localhost:3000](http://localhost:3000) to view the portfolio.
 # Build static site
 npm run build
 
-# Preview production build locally
-npm run start
+# Preview the static export locally with Python 3
+python3 -m http.server 4173 --bind 127.0.0.1 --directory out
 ```
 
-Static files will be generated in the `out` directory.
+The build writes static files to `out`. Open [http://127.0.0.1:4173](http://127.0.0.1:4173) to preview them.
 
 ## 📁 Project Structure
 
