@@ -1,7 +1,14 @@
 Juan Vera
 Full Stack Engineer with 5+ years of experience
 Professional Experience
-Intelepeer: Working since April 2022. Senior Full Stack Developer in a contact center automation web app.
+New Project Media: December 2025 to Present. Senior Full Stack Developer.
+Migrated legacy Vue pages to React micro frontends, updating Elasticsearch-backed APIs and rolling out the new pages to production.
+Built a rich-text glossary editor with drag-and-drop ordering and regional content so teams could update in-app help without redeploying.
+Delivered data center features including linked project pipelines with access-based filtering, external notes, date range filters, and global search.
+Addressed security review findings by sanitizing rendered HTML, keeping internal data out of production builds, and resolving dozens of dependency alerts, including 20 rated critical.
+Improved developer tooling with environment validation, shared data fetching, and reusable AI assistant skills. Merged 250+ pull requests and reviewed 70+.
+
+Intelepeer: April 2022 to November 2025. Senior Full Stack Developer in a contact center automation web app.
 Implemented math-heavy features to extend core graphics engine capabilities.
 Improved user experience and control over SVG graphic flows adding features like select with lasso, zoom, canvas auto-scaling, sheet resize.
 Delivered fast-paced MVPs communicating with product managers and other teams.

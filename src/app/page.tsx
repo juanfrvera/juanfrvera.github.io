@@ -461,11 +461,29 @@ export default function Home() {
       </section>
 
       {/* Experience Section */}
-      <section className="py-16 bg-gray-50">
+      <section id="professional-experience" className="py-16 bg-gray-50">
         <div className="container mx-auto px-4">
           <div className="max-w-7xl mx-auto">
           <h2 className="text-3xl font-medium mb-12 text-center">Professional Experience</h2>
           <div className="space-y-8">
+
+            {/* New Project Media */}
+            <div className="bg-white p-6 rounded-lg shadow-sm">
+              <div className="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                <div>
+                  <h3 className="text-xl font-medium text-gray-900">Senior Full Stack Developer</h3>
+                  <p className="text-lg text-blue-600">New Project Media</p>
+                </div>
+                <span className="text-gray-600 mt-2 md:mt-0">December 2025 - Present</span>
+              </div>
+              <ul className="text-gray-600 space-y-2">
+                <li>• Migrated legacy Vue pages to React micro frontends, updating Elasticsearch-backed APIs and rolling out the new pages to production</li>
+                <li>• Built a rich-text glossary editor with drag-and-drop ordering and regional content so teams could update in-app help without redeploying</li>
+                <li>• Delivered data center features including linked project pipelines with access-based filtering, external notes, date range filters, and global search</li>
+                <li>• Addressed security review findings by sanitizing rendered HTML, keeping internal data out of production builds, and resolving dozens of dependency alerts, including 20 rated critical</li>
+                <li>• Improved developer tooling with environment validation, shared data fetching, and reusable AI assistant skills. Merged 250+ pull requests and reviewed 70+</li>
+              </ul>
+            </div>
 
             {/* Intelepeer */}
             <div className="bg-white p-6 rounded-lg shadow-sm">
@@ -474,7 +492,7 @@ export default function Home() {
                   <h3 className="text-xl font-medium text-gray-900">Senior Full Stack Developer</h3>
                   <p className="text-lg text-blue-600">Intelepeer</p>
                 </div>
-                <span className="text-gray-600 mt-2 md:mt-0">April 2022 - Present</span>
+                <span className="text-gray-600 mt-2 md:mt-0">April 2022 - November 2025</span>
               </div>
               <ul className="text-gray-600 space-y-2">
                 <li>• Developed contact center automation web applications</li>
