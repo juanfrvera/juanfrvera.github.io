@@ -1181,7 +1181,7 @@ export default function Home() {
             <p className="text-lg text-gray-600 mb-12">
               Let&apos;s connect and discuss opportunities to work together
             </p>
-            <div className="flex justify-center gap-8">
+            <div className="flex flex-wrap justify-center gap-4 sm:gap-8">
               <Link
                 href="mailto:juanfrvera.work@gmail.com"
                 className="group flex flex-col items-center p-6 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
@@ -1209,6 +1209,20 @@ export default function Home() {
                 <h3 className="text-xl font-medium text-gray-900 mb-2">LinkedIn</h3>
                 <p className="text-blue-600 group-hover:text-blue-700 transition-colors">Connect with me</p>
               </Link>
+
+              <a
+                href="/juan-vera-cv.pdf"
+                download="Juan-Vera-CV.pdf"
+                className="group flex flex-col items-center p-6 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+              >
+                <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mb-4 group-hover:bg-blue-700 transition-colors">
+                  <svg aria-hidden="true" className="w-8 h-8 text-white" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M12 11v7m-3-3 3 3 3-3" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-medium text-gray-900 mb-2">Get my CV</h3>
+                <p className="text-blue-600 group-hover:text-blue-700 transition-colors">PDF download</p>
+              </a>
             </div>
           </div>
         </div>
